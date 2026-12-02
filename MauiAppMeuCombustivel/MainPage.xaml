@@ -1,28 +1,184 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="MauiAppMeuCombustivel.MainPage">
+             x:Class="MauiAppMeuCombustivel.MainPage"
+             BackgroundColor="#15151E"
+             Title="Meu Combustível"
+             Shell.NavBarIsVisible="False">
 
     <ScrollView>
+
         <VerticalStackLayout
-            Padding="30,0"
-            Spacing="25">
-            <Image
-                Source="dotnet_bot.png"
-                HeightRequest="185"
-                Aspect="AspectFit"
-                SemanticProperties.Description="dot net bot in a race car number eight" />
+            Padding="20"
+            Spacing="15"
+            MaximumWidthRequest="850"
+            HorizontalOptions="Fill">
 
-            <Label Text="Preço do Etanol:" />
-            <Entry x:Name="txt_etanol" Placeholder="R$ " />
+            <!-- Cabeçalho compacto -->
 
-            <Label Text="Preço da Gasolina:" />
-            <Entry x:Name="txt_gasolina" Placeholder="R$ " />
+            <Grid ColumnDefinitions="Auto,*"
+                  ColumnSpacing="15">
 
-            <Button Text="Qual compensa mais?" Clicked="Button_Clicked"/>
+                <Image
+                    Grid.Column="0"
+                    Source="dotnet_bot.png"
+                    HeightRequest="70"
+                    WidthRequest="90"
+                    Aspect="AspectFit" />
 
+                <VerticalStackLayout
+                    Grid.Column="1"
+                    VerticalOptions="Center"
+                    Spacing="4">
+
+                    <Label
+                        Text="Meu Combustível"
+                        FontSize="26"
+                        FontAttributes="Bold"
+                        TextColor="#B6A0FF" />
+
+                    <Label
+                        Text="Economize na hora de abastecer"
+                        FontSize="13"
+                        TextColor="#BDBDC7" />
+
+                </VerticalStackLayout>
+
+            </Grid>
+
+            <!-- Formulário em duas colunas -->
+
+            <Grid ColumnDefinitions="*,*"
+                  ColumnSpacing="15">
+
+                <!-- Dados do veículo -->
+
+                <Border
+                    Grid.Column="0"
+                    BackgroundColor="#23232F"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="15">
+
+                    <VerticalStackLayout Spacing="8">
+
+                        <Label
+                            Text="Dados do veículo"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="#B6A0FF" />
+
+                        <Label
+                            Text="Marca do veículo"
+                            TextColor="White" />
+
+                        <Entry
+                            x:Name="txt_marca"
+                            Placeholder="Ex.: Fiat"
+                            PlaceholderColor="#9999A5"
+                            TextColor="White"
+                            BackgroundColor="#191921" />
+
+                        <Label
+                            Text="Modelo do veículo"
+                            TextColor="White" />
+
+                        <Entry
+                            x:Name="txt_modelo"
+                            Placeholder="Ex.: Argo"
+                            PlaceholderColor="#9999A5"
+                            TextColor="White"
+                            BackgroundColor="#191921" />
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <!-- Preços dos combustíveis -->
+
+                <Border
+                    Grid.Column="1"
+                    BackgroundColor="#23232F"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="15">
+
+                    <VerticalStackLayout Spacing="8">
+
+                        <Label
+                            Text="Combustíveis"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="#B6A0FF" />
+
+                        <Label
+                            Text="Preço do etanol"
+                            TextColor="White" />
+
+                        <Entry
+                            x:Name="txt_etanol"
+                            Placeholder="R$ 0,00"
+                            Keyboard="Numeric"
+                            PlaceholderColor="#9999A5"
+                            TextColor="White"
+                            BackgroundColor="#191921" />
+
+                        <Label
+                            Text="Preço da gasolina"
+                            TextColor="White" />
+
+                        <Entry
+                            x:Name="txt_gasolina"
+                            Placeholder="R$ 0,00"
+                            Keyboard="Numeric"
+                            PlaceholderColor="#9999A5"
+                            TextColor="White"
+                            BackgroundColor="#191921" />
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+            </Grid>
+
+            <!-- Botões lado a lado -->
+
+            <Grid ColumnDefinitions="2*,*"
+                  ColumnSpacing="15">
+
+                <Button
+                    Grid.Column="0"
+                    Text="Calcular melhor combustível"
+                    Clicked="Button_Clicked"
+                    BackgroundColor="#B6A0FF"
+                    TextColor="#15151E"
+                    FontAttributes="Bold"
+                    CornerRadius="10"
+                    HeightRequest="45" />
+
+                <Button
+                    Grid.Column="1"
+                    Text="Limpar campos"
+                    Clicked="Limpar_Clicked"
+                    BackgroundColor="Transparent"
+                    BorderColor="#B6A0FF"
+                    BorderWidth="1"
+                    TextColor="#B6A0FF"
+                    CornerRadius="10"
+                    HeightRequest="45" />
+
+            </Grid>
+
+            <!-- Rodapé -->
+
+            <Label
+                Text="Abasteça com inteligência e economize!"
+                FontSize="12"
+                TextColor="#BDBDC7"
+                HorizontalTextAlignment="Center" />
 
         </VerticalStackLayout>
+
     </ScrollView>
 
 </ContentPage>
